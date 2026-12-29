@@ -375,3 +375,36 @@ select,textarea,input{max-width:100%}
   .notification{right:12px;top:86px;width:calc(100vw - 24px)}
   .modal #modalContent,.notes-modal>div{padding:22px 16px}
 }
+
+
+/* CASEFILE cinematic motion: calm entrances and tactile feedback */
+@keyframes casefile-rise-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes hero-copy-reveal{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+@keyframes casefile-soft-pulse{0%,100%{box-shadow:0 0 0 0 rgba(215,178,109,0)}50%{box-shadow:0 0 0 5px rgba(215,178,109,.045)}}
+.view.active .panel,.view.active .room-card,.view.active .suspect-card,.view.active .evidence-card,.view.active .report-image-card,.view.active .confrontation-stage,.view.active .confrontation-case{animation:casefile-rise-in .56s cubic-bezier(.2,.7,.2,1) both}
+.view.active .dashboard-grid>*:nth-child(2),.view.active .suspect-grid>*:nth-child(2),.view.active .room-grid>*:nth-child(2),.view.active .evidence-grid>*:nth-child(2),.view.active .report-grid>*:nth-child(2){animation-delay:65ms}
+.view.active .dashboard-grid>*:nth-child(3),.view.active .suspect-grid>*:nth-child(3),.view.active .room-grid>*:nth-child(3),.view.active .evidence-grid>*:nth-child(3),.view.active .report-grid>*:nth-child(3){animation-delay:120ms}
+.view.active .suspect-grid>*:nth-child(4),.view.active .room-grid>*:nth-child(4),.view.active .evidence-grid>*:nth-child(4){animation-delay:175ms}
+.view.active .suspect-grid>*:nth-child(5),.view.active .room-grid>*:nth-child(5),.view.active .evidence-grid>*:nth-child(5){animation-delay:230ms}
+.view.active .suspect-grid>*:nth-child(6),.view.active .evidence-grid>*:nth-child(6){animation-delay:285ms}
+.hero-copy .eyebrow{animation:hero-copy-reveal .7s .08s both}
+.hero-copy h3{animation:hero-copy-reveal .8s .18s both}
+.hero-copy>p:not(.eyebrow){animation:hero-copy-reveal .8s .32s both}
+.hero-copy button{animation:hero-copy-reveal .8s .46s both}
+.evidence-card,.room-card,.suspect-card,.report-image-card{transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease}
+.evidence-card:hover,.room-card:hover,.suspect-card:hover,.report-image-card:hover{box-shadow:0 18px 44px rgba(0,0,0,.24)}
+
+/* Fixed, compact, user-controlled soundtrack panel */
+.sound-dock{position:fixed;right:clamp(12px,2vw,24px);bottom:clamp(12px,2vw,22px);z-index:1001;display:flex;align-items:center;gap:13px;padding:9px 13px;border:1px solid rgba(215,178,109,.34);border-radius:999px;background:rgba(12,16,22,.94);backdrop-filter:blur(16px);box-shadow:0 14px 40px rgba(0,0,0,.38);color:var(--text)}
+.sound-toggle{display:flex;align-items:center;gap:9px;border:0;background:transparent;color:inherit;padding:3px 5px;min-width:116px;text-align:left}
+.sound-icon{width:34px;height:34px;border:1px solid #655033;border-radius:50%;display:grid;place-items:center;color:var(--accent);font-size:19px;flex:none;background:linear-gradient(145deg,#242019,#11151b)}
+.sound-toggle-copy{display:flex;flex-direction:column;gap:2px}
+.sound-toggle-copy strong{font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.sound-toggle-copy small{font-size:8px;letter-spacing:.14em;color:#89919c}
+.sound-dock.is-playing .sound-icon{animation:casefile-soft-pulse 2.8s ease-in-out infinite;background:#211c13}
+.sound-volume-wrap{display:flex;align-items:center;gap:7px;border-left:1px solid #303743;padding-left:12px}
+.sound-volume-wrap label{font-size:8px;letter-spacing:.14em;color:#7e8792}
+.sound-volume-wrap input{width:74px;accent-color:var(--accent);cursor:pointer}
+.sound-dock button:focus-visible,.sound-dock input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(max-width:620px){.sound-dock{right:10px;bottom:10px;padding:7px 10px;gap:8px}.sound-toggle{min-width:0;gap:7px}.sound-icon{width:31px;height:31px}.sound-toggle-copy strong{font-size:9px}.sound-volume-wrap{padding-left:8px;gap:5px}.sound-volume-wrap input{width:55px}}
+@media(prefers-reduced-motion:reduce){.view.active .panel,.view.active .room-card,.view.active .suspect-card,.view.active .evidence-card,.view.active .report-image-card,.view.active .confrontation-stage,.view.active .confrontation-case,.hero-copy .eyebrow,.hero-copy h3,.hero-copy>p:not(.eyebrow),.hero-copy button,.sound-dock.is-playing .sound-icon{animation:none!important}.evidence-card,.room-card,.suspect-card,.report-image-card{transition:none!important}}

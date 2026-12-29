@@ -70,3 +70,20 @@ body.case-active #accessGate{display:none}
   .case-file-visual{min-height:220px}
   .case-file-copy{padding:20px 16px}
 }
+
+
+/* Case library reveal and manor-card hover motion */
+@keyframes case-library-arrive{from{opacity:0;transform:translateY(22px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes casefile-status-breathe{0%,100%{opacity:.55;box-shadow:0 0 3px rgba(131,186,145,.3)}50%{opacity:1;box-shadow:0 0 12px rgba(131,186,145,.85)}}
+.case-file-card{position:relative;min-width:0;transition:transform .38s cubic-bezier(.2,.7,.2,1),border-color .3s ease,box-shadow .3s ease;animation:case-library-arrive .75s cubic-bezier(.2,.7,.2,1) both}
+.case-file-card:nth-child(2){animation-delay:130ms}
+.case-file-card.available:hover{transform:translateY(-5px);border-color:#7d6744;box-shadow:0 24px 65px rgba(0,0,0,.34),0 0 0 1px rgba(215,178,109,.08)}
+.case-file-card:focus-within{border-color:#927647;box-shadow:0 0 0 3px rgba(215,178,109,.1)}
+.case-file-visual{overflow:hidden}
+.case-file-visual img{transform:scale(1.001);transition:transform 1.05s cubic-bezier(.2,.7,.2,1),filter .5s ease;will-change:transform}
+.case-file-card.available:hover .case-file-visual img{transform:scale(1.055);filter:saturate(.84) contrast(1.08) brightness(1.04)}
+.case-file-status{display:inline-flex;align-items:center;gap:7px}
+.case-file-status:before{content:"";width:6px;height:6px;border-radius:50%;background:#83ba91;box-shadow:0 0 10px rgba(131,186,145,.7);animation:casefile-status-breathe 2.6s ease-in-out infinite}
+.case-open-btn{transition:transform .25s ease,box-shadow .25s ease,filter .25s ease}
+.case-open-btn:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(187,145,74,.2);filter:brightness(1.06)}
+@media(prefers-reduced-motion:reduce){.case-file-card,.case-file-visual img,.case-file-status:before,.case-open-btn{animation:none!important;transition:none!important}}
